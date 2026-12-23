@@ -66,6 +66,12 @@ preference and avoid storing data itself.
 * In Tampermonkey 5+ with MV3, enable *Allow User Scripts* and check that
   `GM.xmlHttpRequest` is granted, otherwise no file can be probed.
 
+## Changes in 2.3.1
+
+* Declares `@connect erome.com` so probes to erome hosts are pre-approved.
+* A download aborted for exceeding 8 MB is no longer retried.
+* The filter panel now appears when videos load after startup.
+
 ## Changes in 2.3
 
 * `scripts/lib.sh` — shared helpers with the safety rules enforced in code:
@@ -119,7 +125,7 @@ preference and avoid storing data itself.
 No dependencies, no build step. Bash and Node 18+ are enough:
 
 ```sh
-npm test                       # 89 tests: parsers, cache, queue, GPC, boot path, shell
+npm test                       # 91 tests: parsers, cache, queue, GPC, boot path, shell
 npm run verify                 # bash gate: syntax + metadata + lint + tests + hygiene
 npm run lint:sh                # shell footguns only
 npm run check                  # syntax only (fast)

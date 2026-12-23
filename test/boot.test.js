@@ -645,3 +645,22 @@ test('without a GPC signal the stored preference still applies', async () => {
 
   assert.doesNotMatch(document.getElementById('erome-vl-status').textContent, /GPC/);
 });
+
+test('the filter panel appears when videos arrive after startup', async () => {
+  const document = createDocument();
+  buildPage(document, 0);
+  const timers = [];
+  const window = makeWindow(document, seededStorage(DURATIONS, { minSeconds: 10 }), {
+    setTimeout: (fn) => timers.push(fn),
+  });
+  loadUserscript(document, window);
+  assert.equal(document.getElementById('erome-vl-panel'), null);
+
+  const { albums } = buildPage(document, 2);
+  timers.splice(0).forEach((fn) => fn());
+  await new Promise((resolve) => setImmediate(resolve));
+
+  assert.ok(document.getElementById('erome-vl-panel'), 'expected the panel after the rescan');
+  assert.ok(!albums[0].container.classList.contains('erome-vl-hidden'));
+  assert.ok(albums[1].container.classList.contains('erome-vl-hidden'), 'saved minimum applies');
+});
