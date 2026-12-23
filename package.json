@@ -1,6 +1,6 @@
 {
   "name": "erome-userscript",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "private": true,
   "description": "Tampermonkey/Greasemonkey userscript that shows video durations on erome.com albums and filters by length",
   "scripts": {

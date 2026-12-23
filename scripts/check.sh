@@ -73,6 +73,8 @@ if (version !== pkg.version) fail(`@version ${version} != package.json ${pkg.ver
 const grants = [...block[1].matchAll(/^\/\/ @grant\s+(\S+)/gm)].map((m) => m[1]);
 if (!grants.includes('GM.xmlHttpRequest')) fail('GM.xmlHttpRequest must be granted');
 
+if (!/^\/\/ @connect\s+erome\.com\s*$/m.test(block[1])) fail('@connect erome.com is missing');
+
 if (/\b(innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\()/.test(script)) {
   fail('script uses an HTML-injection or eval primitive');
 }

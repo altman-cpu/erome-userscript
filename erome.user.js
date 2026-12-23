@@ -2,10 +2,11 @@
 // @name         erome.com video length
 // @namespace    https://github.com/drdre1/
 // @icon         https://www.erome.com/favicon.ico
-// @version      2.3.0
+// @version      2.3.1
 // @description  Duration of video on erome.com, with duration filtering and a videos-only album mode
 // @author       drdre1
 // @match        https://www.erome.com/*
+// @connect      erome.com
 // @grant        GM.xmlHttpRequest
 // @grant        GM.registerMenuCommand
 // @run-at       document-idle
@@ -706,7 +707,7 @@
               } catch (error) {
                 /* ignore */
               }
-              finish(new Error('response too large'));
+              finish(probeError('response too large', false));
             }
           },
           onload(response) {
@@ -1088,6 +1089,10 @@
         added += 1;
         enhance(url, anchor, source.closest('video') || element);
       });
+      // Checked on every scan: players may arrive after startup.
+      if (!document.getElementById('erome-vl-panel') && document.querySelectorAll('video').length > 1) {
+        renderPanel();
+      }
       return added;
     }
 
@@ -1175,10 +1180,6 @@
         event.preventDefault();
         setOnlyVideos(0);
       });
-    }
-
-    if (document.querySelectorAll('video').length > 1) {
-      renderPanel();
     }
 
     const SWEEP_BASE_MS = 4000;

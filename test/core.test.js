@@ -575,3 +575,22 @@ test('detectGpc only trusts an explicit true', () => {
   assert.equal(api.detectGpc(null), false);
   assert.equal(api.detectGpc(undefined), false);
 });
+
+test('a download aborted mid-transfer for size is not retryable', async () => {
+  let aborted = 0;
+  globalThis.GM = {
+    xmlHttpRequest(details) {
+      setImmediate(() => details.onprogress({ loaded: 9 * 1024 * 1024 }));
+      return { abort() { aborted += 1; } };
+    },
+  };
+  try {
+    await assert.rejects(
+      require('../erome.user.js').requestBytes('https://v.erome.com/a.mp4'),
+      (error) => error.message === 'response too large' && error.retryable === false,
+    );
+    assert.equal(aborted, 1);
+  } finally {
+    delete globalThis.GM;
+  }
+});
